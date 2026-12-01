@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://c6juxv1om1f6a"]
 
 [ext_resource type="PackedScene" uid="uid://dy5k4b1hnm6ph" path="res://player.tscn" id="1_80nbo"]
-[ext_resource type="Texture2D" uid="uid://2oayyr6xd47f" path="res://Nicck.png" id="2_e2o6t"]
 
 [node name="Game" type="Node2D" unique_id=1036356551]
 
@@ -11,7 +10,3 @@ position = Vector2(202, 480)
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=243496674]
 position = Vector2(0, -11)
 zoom = Vector2(4, 4)
-
-[node name="Nicck" type="Sprite2D" parent="." unique_id=323390737]
-position = Vector2(82, 508)
-texture = ExtResource("2_e2o6t")
