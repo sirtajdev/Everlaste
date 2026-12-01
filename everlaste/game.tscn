@@ -1,12 +1,13 @@
 [gd_scene format=3 uid="uid://c6juxv1om1f6a"]
 
-[ext_resource type="PackedScene" uid="uid://dy5k4b1hnm6ph" path="res://player.tscn" id="1_80nbo"]
+[ext_resource type="Script" uid="uid://dmxocp1paekxr" path="res://game.gd" id="1_game"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_7rdrt"]
 
 [node name="Game" type="Node2D" unique_id=1036356551]
+script = ExtResource("1_game")
 
-[node name="Player" parent="." unique_id=1858936048 instance=ExtResource("1_80nbo")]
+[node name="SpawnPoint" type="Marker2D" parent="." unique_id=2078810891]
 position = Vector2(202, 480)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=243496674]

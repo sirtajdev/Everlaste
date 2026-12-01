@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://bdpn0a6q4tihl"]
+
+[ext_resource type="Script" uid="uid://bnr2u3ibsllyr" path="res://player.gd" id="1_cnstp"]
+[ext_resource type="Texture2D" uid="uid://2oayyr6xd47f" path="res://Nicck.png" id="2_0mi41"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_onrkg"]
+atlas = ExtResource("2_0mi41")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i3pqv"]
+atlas = ExtResource("2_0mi41")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ipd6p"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_onrkg")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_onrkg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i3pqv")
+}],
+"loop": 1,
+"name": &"sidewalk",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ipd6p"]
+size = Vector2(3.25, 20)
+
+[node name="Player" type="CharacterBody2D" unique_id=1858936048]
+script = ExtResource("1_cnstp")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=319153767]
+position = Vector2(0, -12)
+sprite_frames = SubResource("SpriteFrames_ipd6p")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=111207034]
+position = Vector2(0, -13)
+shape = SubResource("RectangleShape2D_ipd6p")
