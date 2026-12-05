@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://con7vyihlwo5q" path="res://scripts/goal.gd" id="4_goal"]
 [ext_resource type="PackedScene" path="res://spike.tscn" id="8_spike"]
 [ext_resource type="PackedScene" uid="uid://v1wy5il3hcx4" path="res://enemy_slime.tscn" id="9_slime"]
+[ext_resource type="AudioStream" uid="uid://dumw1nwea4xlt" path="res://1368882_Orbit.mp3" id="9_soim0"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rka8t"]
 texture = ExtResource("2_ihfcg")
@@ -192,3 +193,7 @@ position = Vector2(1552, 320)
 position = Vector2(1006, 192)
 scale = Vector2(3.6788192, 2.0660493)
 texture = ExtResource("3_j7kpp")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=795806800]
+stream = ExtResource("9_soim0")
+autoplay = true

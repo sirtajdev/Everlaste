@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://cxea4t3kq0sj" path="res://scripts/void_bounce.gd" id="3_void"]
 [ext_resource type="Script" uid="uid://con7vyihlwo5q" path="res://scripts/goal.gd" id="4_goal"]
 [ext_resource type="Texture2D" uid="uid://biod1qxdb1yn4" path="res://assets/3.png" id="7_bjebc"]
+[ext_resource type="AudioStream" uid="uid://dumw1nwea4xlt" path="res://1368882_Orbit.mp3" id="9_ehv2h"]
 [ext_resource type="PackedScene" uid="uid://v1wy5il3hcx4" path="res://enemy_slime.tscn" id="gen_slime"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rka8t"]
@@ -153,3 +154,7 @@ offset_top = 250.0
 offset_right = 1027.0
 offset_bottom = 273.0
 text = "Trust me.. Go Down"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=812233078]
+stream = ExtResource("9_ehv2h")
+autoplay = true

@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://cxea4t3kq0sj" path="res://scripts/void_bounce.gd" id="3_void"]
 [ext_resource type="Script" uid="uid://con7vyihlwo5q" path="res://scripts/goal.gd" id="4_goal"]
 [ext_resource type="Texture2D" uid="uid://biod1qxdb1yn4" path="res://assets/3.png" id="7_bjebc"]
+[ext_resource type="AudioStream" uid="uid://dumw1nwea4xlt" path="res://1368882_Orbit.mp3" id="10_n5k06"]
 [ext_resource type="PackedScene" uid="uid://v1wy5il3hcx4" path="res://enemy_slime.tscn" id="gen_slime"]
 [ext_resource type="PackedScene" path="res://spike.tscn" id="gen_spike"]
 
@@ -156,3 +157,7 @@ position = Vector2(444, 320)
 
 [node name="GenSpike2" parent="." unique_id=805276663 instance=ExtResource("gen_spike")]
 position = Vector2(452, 320)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1672236275]
+stream = ExtResource("10_n5k06")
+autoplay = true

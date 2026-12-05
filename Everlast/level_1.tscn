@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://con7vyihlwo5q" path="res://scripts/goal.gd" id="4_goal"]
 [ext_resource type="PackedScene" uid="uid://v1wy5il3hcx4" path="res://enemy_slime.tscn" id="7_5rr72"]
 [ext_resource type="Texture2D" uid="uid://biod1qxdb1yn4" path="res://assets/3.png" id="7_bjebc"]
+[ext_resource type="AudioStream" uid="uid://dumw1nwea4xlt" path="res://1368882_Orbit.mp3" id="9_5rr72"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rka8t"]
 texture = ExtResource("2_ihfcg")
@@ -153,3 +154,7 @@ theme_override_font_sizes/font_size = 16
 text = "Oh no! Wherever did my 
 laptop go? I need it for
  the Hackathon!"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=55771371]
+stream = ExtResource("9_5rr72")
+autoplay = true

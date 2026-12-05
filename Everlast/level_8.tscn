@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://con7vyihlwo5q" path="res://scripts/goal.gd" id="4_goal"]
 [ext_resource type="Texture2D" uid="uid://biod1qxdb1yn4" path="res://assets/3.png" id="7_bjebc"]
 [ext_resource type="Texture2D" uid="uid://de52pw4yr5802" path="res://assets/laptop.png" id="8_23fq3"]
+[ext_resource type="AudioStream" uid="uid://dumw1nwea4xlt" path="res://1368882_Orbit.mp3" id="11_mjcbx"]
 [ext_resource type="PackedScene" uid="uid://v1wy5il3hcx4" path="res://enemy_slime.tscn" id="gen_slime"]
 [ext_resource type="PackedScene" path="res://spike.tscn" id="gen_spike"]
 
@@ -228,3 +229,6 @@ theme_override_font_sizes/font_size = 32
 text = "YES! 
 I found my laptop! 
 Time to code something big for that Hackathon!"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1251185083]
+stream = ExtResource("11_mjcbx")
