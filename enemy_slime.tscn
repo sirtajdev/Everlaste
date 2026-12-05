@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://v1wy5il3hcx4"]
+
+[ext_resource type="Script" uid="uid://d2i3bmstm8t4c" path="res://enemy_slime.gd" id="1_k8dlg"]
+[ext_resource type="Texture2D" uid="uid://c3rsb3ufh85i8" path="res://assets/slime.png" id="2_shn5r"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_acxig"]
+atlas = ExtResource("2_shn5r")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pv72e"]
+atlas = ExtResource("2_shn5r")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qd1ji"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_acxig")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pv72e")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"new_animation",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cqpw0"]
+size = Vector2(20, 17)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_k8dlg"]
+radius = 120.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(10, 7)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f01g8"]
+size = Vector2(14, 2)
+
+[node name="EnemySlime" type="CharacterBody2D" unique_id=821675350]
+script = ExtResource("1_k8dlg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2067491004]
+position = Vector2(0, -12)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_qd1ji")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=235238238]
+position = Vector2(0, -12.75)
+scale = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_cqpw0")
+
+[node name="WallCheck" type="RayCast2D" parent="." unique_id=1011079092]
+
+[node name="LedgeCheck" type="RayCast2D" parent="." unique_id=2055837868]
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=360288382]
+collision_layer = 2
+collision_mask = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1019546827]
+position = Vector2(-4, -12)
+shape = SubResource("CircleShape2D_k8dlg")
+
+[node name="StompArea" type="Area2D" parent="." unique_id=104641303]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StompArea" unique_id=1413094978]
+position = Vector2(0, -18)
+shape = SubResource("RectangleShape2D_f01g8")
+
+[node name="HurtArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtArea"]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_hurt")

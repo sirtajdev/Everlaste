@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Everlaste"
-run/main_scene="res://level_1.tscn"
+run/main_scene="res://main_menu.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -23,6 +23,10 @@ GameState="*res://game_state.gd"
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[global_group]
+
+player=""
 
 [input]
 

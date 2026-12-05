@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://jw4hppp2ye43" path="res://assets/2.png" id="3_j7kpp"]
 [ext_resource type="Script" uid="uid://cxea4t3kq0sj" path="res://scripts/void_bounce.gd" id="3_void"]
 [ext_resource type="Script" uid="uid://con7vyihlwo5q" path="res://scripts/goal.gd" id="4_goal"]
+[ext_resource type="PackedScene" uid="uid://v1wy5il3hcx4" path="res://enemy_slime.tscn" id="7_5rr72"]
 [ext_resource type="Texture2D" uid="uid://biod1qxdb1yn4" path="res://assets/3.png" id="7_bjebc"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rka8t"]
@@ -120,7 +121,7 @@ position = Vector2(13, -678)
 shape = SubResource("void_shape")
 
 [node name="Goal" type="Area2D" parent="." unique_id=929658580 groups=["goal"]]
-position = Vector2(2272, 400)
+position = Vector2(308, 252)
 script = ExtResource("4_goal")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Goal" unique_id=143166996]
@@ -129,13 +130,26 @@ shape = SubResource("goal_shape")
 [node name="SkyVoid" type="Area2D" parent="." unique_id=437319457 groups=["void"]]
 position = Vector2(1176, -580)
 script = ExtResource("3_void")
-tile_layer_path = NodePath("")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SkyVoid" unique_id=1278782801]
 position = Vector2(80, 556)
 shape = SubResource("void_shape")
 
+[node name="EnemySlime" parent="SkyVoid" unique_id=821675350 instance=ExtResource("7_5rr72")]
+position = Vector2(-975, 876)
+
 [node name="3" type="Sprite2D" parent="." unique_id=1555412889]
 position = Vector2(457, 238.74998)
 scale = Vector2(3.0000002, 1.4521604)
 texture = ExtResource("3_j7kpp")
+
+[node name="Label" type="Label" parent="." unique_id=408861871]
+offset_left = 68.0
+offset_top = 258.0
+offset_right = 260.0
+offset_bottom = 333.0
+scale = Vector2(0.25, 0.25)
+theme_override_font_sizes/font_size = 16
+text = "Oh no! Wherever did my 
+laptop go? I need it for
+ the Hackathon!"

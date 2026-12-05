@@ -1,2 +1,6 @@
 extends "res://character.gd"
-## The standard character: run and jump, no special ability.
+## Nick. Press E (ability) to flip gravity and walk on the underside of platforms.
+
+
+func _ability() -> void:
+	set_gravity_direction(-gravity_direction)

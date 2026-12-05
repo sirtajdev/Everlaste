@@ -1,13 +1,8 @@
 extends Node2D
 ## Attached to the root of every level. Spawns the current character, adds the camera and HUD,
-## and handles restarting, switching character and finishing the level.
+## and handles restarting and finishing the level.
 
-const CHARACTER_SCENES := [
-	preload("res://player.tscn"),
-	preload("res://antigravity.tscn"),
-	preload("res://teleport.tscn"),
-]
-const CHARACTER_NAMES := ["Nick", "Antigravity", "Teleport"]
+const PLAYER_SCENE := preload("res://player.tscn")
 const CAMERA_ZOOM := Vector2(4, 4)
 
 var restarting := false
@@ -23,9 +18,9 @@ func _ready() -> void:
 	GameState.level_completed.connect(_on_level_completed)
 	GameState.bounced.connect(_refresh_hud)
 
-	var index: int = GameState.current_character_index % CHARACTER_SCENES.size()
-	_player = CHARACTER_SCENES[index].instantiate() as CharacterBody2D
+	_player = PLAYER_SCENE.instantiate() as CharacterBody2D
 	_player.position = $SpawnPoint.position
+	_player.set("safe_position", _player.position)  # the void bounces to here until the first landing
 	add_child(_player)
 
 	var camera := Camera2D.new()
@@ -38,21 +33,25 @@ func _ready() -> void:
 	_refresh_hud()
 
 
+func _physics_process(_delta: float) -> void:
+	# Safety net in case a level has no void zone: never let the character fly off forever.
+	if _player and absf(_player.global_position.y) > 3000.0 and _player.has_method("rescue"):
+		_player.call("rescue")
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if restarting or not (event is InputEventKey) or not event.pressed or event.echo:
 		return
 	match event.keycode:
 		KEY_R:
 			_reload()
-		KEY_TAB:
-			_next_character()
-			_reload()
+		KEY_ESCAPE:
+			_to_menu()
 
 
 func _on_player_died() -> void:
 	if restarting:
 		return
-	_next_character()
 	_reload()
 
 
@@ -65,12 +64,16 @@ func _on_level_completed() -> void:
 		_banner.text = "Everlaste complete!\n%d bounces" % GameState.total_bounces
 		_banner.visible = true
 		await get_tree().create_timer(3.0).timeout
+		GameState.advance_level()
+		_to_menu()
+		return
 	GameState.advance_level()
 	get_tree().change_scene_to_file(GameState.level_path())
 
 
-func _next_character() -> void:
-	GameState.current_character_index = (GameState.current_character_index + 1) % CHARACTER_SCENES.size()
+func _to_menu() -> void:
+	restarting = true
+	get_tree().change_scene_to_file("res://main_menu.tscn")
 
 
 func _reload() -> void:
@@ -103,8 +106,9 @@ func _make_label(font_size: int) -> Label:
 
 
 func _refresh_hud() -> void:
-	var index: int = GameState.current_character_index % CHARACTER_SCENES.size()
-	_hud.text = "Level %d/%d   Bounces: %d   %s\n[R] restart   [Tab] switch character" % [
-		GameState.current_level + 1, GameState.LEVELS.size(),
-		GameState.total_bounces, CHARACTER_NAMES[index],
+	_hud.text = "Level %d/%d   Bounces: %d\n[R] restart   [E] flip gravity   [Esc] menu" % [
+		GameState.current_level + 1, GameState.LEVELS.size(), GameState.total_bounces,
 	]
+	var hint := GameState.hint()
+	if hint != "":
+		_hud.text += "\n" + hint
